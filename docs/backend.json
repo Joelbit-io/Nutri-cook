@@ -1,0 +1,130 @@
+
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Stores user information and extracted health conditions from medical reports.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "healthConditions": { "type": "array", "items": { "type": "string" } },
+        "dietaryRestrictions": { "type": "array", "items": { "type": "string" } },
+        "reportUploaded": { "type": "boolean" },
+        "reports": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "name": { "type": "string" },
+              "uploadedAt": { "type": "string", "format": "date-time" },
+              "healthConditions": { "type": "array", "items": { "type": "string" } },
+              "dietaryRestrictions": { "type": "array", "items": { "type": "string" } },
+              "summary": { "type": "string" }
+            }
+          }
+        },
+        "recommendations": { 
+          "type": "array", 
+          "items": { 
+            "type": "object",
+            "properties": {
+              "dishName": { "type": "string" },
+              "cuisine": { "type": "string" },
+              "reason": { "type": "string" },
+              "imageUrl": { "type": "string" }
+            }
+          }
+        },
+        "lastRecCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email"]
+    },
+    "CookingHistory": {
+      "title": "Cooking History",
+      "description": "Global log of dishes cooked by users with their feedback and ratings.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dishName": { "type": "string" },
+        "cookedAt": { "type": "string", "format": "date-time" },
+        "rating": { "type": "number" },
+        "feedback": { "type": "string" },
+        "ingredientsUsed": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["userId", "dishName", "cookedAt"]
+    },
+    "NutritionHistory": {
+      "title": "Nutrition History",
+      "description": "Log of nutritional intake per dish viewed/loaded.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "dishName": { "type": "string" },
+        "calories": { "type": "number" },
+        "protein": { "type": "number" },
+        "carbs": { "type": "number" },
+        "fat": { "type": "number" },
+        "fiber": { "type": "number" },
+        "cookedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "dishName", "cookedAt"]
+    },
+    "MealPlan": {
+      "title": "Meal Plan",
+      "description": "7-day personalized meal plan for the user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "plan": {
+          "type": "object",
+          "properties": {
+            "Monday": { "$ref": "#/entities/DailyPlan" },
+            "Tuesday": { "$ref": "#/entities/DailyPlan" },
+            "Wednesday": { "$ref": "#/entities/DailyPlan" },
+            "Thursday": { "$ref": "#/entities/DailyPlan" },
+            "Friday": { "$ref": "#/entities/DailyPlan" },
+            "Saturday": { "$ref": "#/entities/DailyPlan" },
+            "Sunday": { "$ref": "#/entities/DailyPlan" }
+          }
+        },
+        "generatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "plan"]
+    },
+    "DailyPlan": {
+      "title": "Daily Plan",
+      "type": "object",
+      "properties": {
+        "breakfast": { "type": "string" },
+        "lunch": { "type": "string" },
+        "dinner": { "type": "string" },
+        "snack": { "type": "string" }
+      }
+    }
+  },
+  "auth": {
+    "providers": ["google.com"]
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profile and medical data."
+    },
+    "/cookingHistory/{historyId}": {
+      "schema": "CookingHistory",
+      "description": "Global log of user cooking activities."
+    },
+    "/nutritionHistory/{id}": {
+      "schema": "NutritionHistory",
+      "description": "Historical nutritional data."
+    },
+    "/mealPlans/{uid}": {
+      "schema": "MealPlan",
+      "description": "Personalized 7-day meal plans."
+    }
+  }
+}
