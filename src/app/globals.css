@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 216 60% 10%;
+    --foreground: 208 40% 96%;
+    --card: 216 60% 12%;
+    --card-foreground: 208 40% 96%;
+    --popover: 216 60% 10%;
+    --popover-foreground: 208 40% 96%;
+    --primary: 152 42% 52%;
+    --primary-foreground: 216 60% 10%;
+    --secondary: 27 87% 67%;
+    --secondary-foreground: 216 60% 10%;
+    --muted: 216 30% 18%;
+    --muted-foreground: 208 12% 68%;
+    --accent: 27 87% 67%;
+    --accent-foreground: 208 40% 96%;
+    --border: 216 30% 20%;
+    --input: 216 30% 20%;
+    --ring: 152 42% 52%;
+    --radius: 1.5rem;
+  }
+
+  .light {
+    --background: 0 0% 98%;
+    --foreground: 216 60% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 216 60% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 216 60% 10%;
+    --primary: 152 50% 40%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 27 87% 50%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 216 20% 95%;
+    --muted-foreground: 216 20% 40%;
+    --accent: 216 20% 95%;
+    --accent-foreground: 216 60% 10%;
+    --border: 216 20% 90%;
+    --input: 216 20% 90%;
+    --ring: 152 50% 40%;
+  }
+
+  .colorful {
+    --background: 280 40% 10%;
+    --foreground: 280 40% 98%;
+    --card: 280 40% 15%;
+    --card-foreground: 280 40% 98%;
+    --popover: 280 40% 10%;
+    --popover-foreground: 280 40% 98%;
+    --primary: 320 80% 60%;
+    --primary-foreground: 280 40% 10%;
+    --secondary: 190 80% 50%;
+    --secondary-foreground: 280 40% 10%;
+    --muted: 280 30% 20%;
+    --muted-foreground: 280 20% 70%;
+    --accent: 320 80% 60%;
+    --accent-foreground: 280 40% 98%;
+    --border: 280 30% 25%;
+    --input: 280 30% 25%;
+    --ring: 320 80% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased selection:bg-primary/20 text-[14px] overflow-x-hidden;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-headline;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/5 backdrop-blur-[20px] border border-white/10;
+  }
+  .glass-card {
+    @apply glass hover:bg-white/10 hover:border-white/20 hover:shadow-[0_0_20px_rgba(82,183,136,0.15)] transition-all duration-300;
+  }
+  .text-gradient-gold {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-secondary to-primary bg-[length:200%_auto] animate-text-shimmer;
+  }
+  .mesh-bg-premium {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    background: radial-gradient(circle at 0% 0%, hsl(var(--background)) 0%, transparent 50%),
+                radial-gradient(circle at 100% 0%, hsl(var(--primary) / 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 50% 100%, hsl(var(--secondary) / 0.1) 0%, transparent 50%),
+                hsl(var(--background));
+    background-size: 200% 200%;
+    animation: mesh-shift 20s ease infinite alternate;
+  }
+  .pattern-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5v10M25 10h10M30 55v-10M25 50h10M5 30h10M10 25v10M55 30h-10M50 25v10' stroke='%23ffffff' stroke-width='1' fill='none'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+  .search-glow-border {
+    position: relative;
+    border-radius: 9999px;
+    padding: 2px;
+    background: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--secondary)), hsl(var(--primary)));
+    background-size: 200% 100%;
+    animation: border-shimmer 4s linear infinite;
+  }
+}
+
+@keyframes mesh-shift {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 100% 100%; }
+}
+
+@keyframes text-shimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes border-shimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+.font-headline {
+  font-family: 'Playfair Display', serif;
+}
+
+.font-body {
+  font-family: 'DM Sans', sans-serif;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
